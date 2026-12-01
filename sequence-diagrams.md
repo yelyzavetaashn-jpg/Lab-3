@@ -137,3 +137,35 @@ sequenceDiagram
     deactivate UI
 ```
 
+## SC-04. Спроба додати гру незареєстрованим користувачем
+
+```mermaid id="q8v2nx"
+sequenceDiagram
+    actor User as Незареєстрований користувач
+    participant UI as Інтерфейс
+    participant Service as LibraryService
+    participant UserRepo as UserRepository
+
+    User->>UI: addGame("The Witcher 3")
+    activate UI
+    UI->>Service: addGame(userId, gameTitle)
+    activate Service
+
+    Service->>UserRepo: findUser(userId)
+    activate UserRepo
+    UserRepo-->>Service: null
+    deactivate UserRepo
+
+    alt Користувач не зареєстрований
+        Service-->>UI: registrationRequired
+        UI-->>User: showRegistrationMessage()
+    else Користувач зареєстрований
+        Service-->>UI: continueAddingGame
+    end
+
+    Note over Service,UI: Операцію відхилено, бібліотека не змінюється
+
+    deactivate Service
+    deactivate UI
+```
+
