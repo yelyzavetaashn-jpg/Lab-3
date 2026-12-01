@@ -164,7 +164,7 @@ sequenceDiagram
 
 ## SC-04. Спроба додати гру незареєстрованим користувачем
 
-```mermaid id="8x5j2m"
+```mermaid
 sequenceDiagram
     actor User as Незареєстрований користувач
     participant UI as Інтерфейс
