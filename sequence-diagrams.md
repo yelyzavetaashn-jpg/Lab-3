@@ -1,4 +1,5 @@
 
+
 ## SC-01. Успішне додавання гри
 
 ```mermaid
@@ -7,8 +8,8 @@ sequenceDiagram
     participant UI as Інтерфейс
     participant Service as LibraryService
     participant UserRepo as UserRepository
-    participant GameRepo as GameRepository
     participant LibraryRepo as LibraryRepository
+    participant GameRepo as GameRepository
     participant LinkRepo as LibraryGameRepository
 
     User->>UI: addGame("The Witcher 3")
@@ -17,40 +18,41 @@ sequenceDiagram
     activate Service
 
     Service->>UserRepo: findUser(userId)
-    activate UserRepo
     UserRepo-->>Service: registeredUser
-    deactivate UserRepo
 
-    Service->>LibraryRepo: findLibrary(userId)
-    activate LibraryRepo
-    LibraryRepo-->>Service: userLibrary
-    deactivate LibraryRepo
+    alt Користувач зареєстрований
+        Service->>LibraryRepo: findLibrary(userId)
+        LibraryRepo-->>Service: userLibrary
 
-    Service->>GameRepo: findGame(gameTitle)
-    activate GameRepo
-    GameRepo-->>Service: game
-    deactivate GameRepo
+        Service->>GameRepo: findGame(gameTitle)
+        GameRepo-->>Service: game
 
-    Service->>LinkRepo: exists(userLibrary, game)
-    activate LinkRepo
-    LinkRepo-->>Service: false
-    deactivate LinkRepo
+        alt Гра існує в каталозі
+            Service->>LinkRepo: exists(userLibrary, game)
+            LinkRepo-->>Service: false
 
-    alt Користувач зареєстрований, гра існує і ще не додана
-        Service->>LinkRepo: addGameToLibrary(userLibrary, game)
-        activate LinkRepo
-        LinkRepo-->>Service: success
-        deactivate LinkRepo
-        Service-->>UI: additionSuccessful
-        UI-->>User: showSuccessMessage()
-    else Виникла помилка перевірки
-        Service-->>UI: additionFailed
-        UI-->>User: showErrorMessage()
+            alt Гра ще не додана
+                Service->>LinkRepo: addGameToLibrary(userLibrary, game)
+                LinkRepo-->>Service: success
+                Service-->>UI: additionSuccessful
+                UI-->>User: showSuccessMessage()
+            else Гра вже додана
+                Service-->>UI: gameAlreadyExists
+                UI-->>User: showAlreadyExistsMessage()
+            end
+        else Гру не знайдено
+            Service-->>UI: gameNotFound
+            UI-->>User: showGameNotFoundMessage()
+        end
+    else Користувач не зареєстрований
+        Service-->>UI: registrationRequired
+        UI-->>User: showRegistrationMessage()
     end
 
     deactivate Service
     deactivate UI
 ```
+
 
 ## SC-02. Повторне додавання тієї самої гри
 
