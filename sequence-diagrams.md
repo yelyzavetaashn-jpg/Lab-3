@@ -64,6 +64,7 @@ sequenceDiagram
 
 
 
+
 ## SC-02. Повторне додавання тієї самої гри
 
 ```mermaid
@@ -101,8 +102,10 @@ sequenceDiagram
     LinkRepo-->>Service: true
 
     alt Гра вже є в бібліотеці
+        Note over Service,LinkRepo: Повторний запис не створюється
         Service-->>UI: gameAlreadyExists
         UI-->>User: showAlreadyExistsMessage()
+        Note over Service,LinkRepo: Бібліотека залишається без змін
     else Гри ще немає в бібліотеці
         Service->>LinkRepo: addGameToLibrary(userLibrary, game)
         LinkRepo-->>Service: success
@@ -114,6 +117,7 @@ sequenceDiagram
     deactivate Service
     deactivate UI
 ```
+
 
 
 
