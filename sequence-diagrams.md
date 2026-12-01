@@ -160,9 +160,10 @@ sequenceDiagram
 ```
 
 
+
 ## SC-04. Спроба додати гру незареєстрованим користувачем
 
-```mermaid id="q8v2nx"
+```mermaid id="8x5j2m"
 sequenceDiagram
     actor User as Незареєстрований користувач
     participant UI as Інтерфейс
@@ -180,16 +181,15 @@ sequenceDiagram
     deactivate UserRepo
 
     alt Користувач не зареєстрований
-    Service-->>UI: registrationRequired
-    UI-->>User: showRegistrationMessage()
-    Note over Service,UI: Операцію відхилено
-else Користувач зареєстрований
-    Service-->>UI: continueAddingGame
-end
-
-    Note over Service,UI: Операцію відхилено, бібліотека не змінюється
+        Service-->>UI: registrationRequired
+        UI-->>User: showRegistrationMessage()
+        Note over Service,UI: Операцію відхилено, бібліотека не змінюється
+    else Користувач зареєстрований
+        Service-->>UI: continueAddingGame
+    end
 
     deactivate Service
     deactivate UI
 ```
+
 
