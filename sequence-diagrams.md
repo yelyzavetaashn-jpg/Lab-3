@@ -64,6 +64,7 @@ sequenceDiagram
 
 
 
+
 ## SC-02. Повторне додавання тієї самої гри
 
 ```mermaid
@@ -82,18 +83,23 @@ sequenceDiagram
     activate Service
 
     Service->>UserRepo: findUser(userId)
+    activate UserRepo
     UserRepo-->>Service: registeredUser
+    deactivate UserRepo
 
     Service->>LibraryRepo: findLibrary(userId)
+    activate LibraryRepo
     LibraryRepo-->>Service: userLibrary
+    deactivate LibraryRepo
 
     Service->>GameRepo: findGame(gameTitle)
+    activate GameRepo
     GameRepo-->>Service: game
+    deactivate GameRepo
 
-    Service->>LinkRepo: exists(userLibrary, game)
     activate LinkRepo
+    Service->>LinkRepo: exists(userLibrary, game)
     LinkRepo-->>Service: true
-    deactivate LinkRepo
 
     alt Гра вже є в бібліотеці
         Service-->>UI: gameAlreadyExists
@@ -105,9 +111,11 @@ sequenceDiagram
         UI-->>User: showSuccessMessage()
     end
 
+    deactivate LinkRepo
     deactivate Service
     deactivate UI
 ```
+
 
 ## SC-03. Спроба додати гру, якої немає в каталозі
 
