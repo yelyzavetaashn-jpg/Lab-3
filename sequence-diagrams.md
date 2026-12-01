@@ -157,11 +157,12 @@ sequenceDiagram
     deactivate UserRepo
 
     alt Користувач не зареєстрований
-        Service-->>UI: registrationRequired
-        UI-->>User: showRegistrationMessage()
-    else Користувач зареєстрований
-        Service-->>UI: continueAddingGame
-    end
+    Service-->>UI: registrationRequired
+    UI-->>User: showRegistrationMessage()
+    Note over Service,UI: Операцію відхилено
+else Користувач зареєстрований
+    Service-->>UI: continueAddingGame
+end
 
     Note over Service,UI: Операцію відхилено, бібліотека не змінюється
 
