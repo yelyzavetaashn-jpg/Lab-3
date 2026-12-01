@@ -1,3 +1,7 @@
+
+## SC-01. Успішне додавання гри
+
+```mermaid
 sequenceDiagram
     actor User as Зареєстрований користувач
     participant UI as Інтерфейс
@@ -54,6 +58,8 @@ sequenceDiagram
 
     deactivate Service
     deactivate UI
+```
+
 
 
 
