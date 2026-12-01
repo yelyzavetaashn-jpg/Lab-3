@@ -97,3 +97,43 @@ sequenceDiagram
     deactivate UI
 ```
 
+## SC-03. Спроба додати гру, якої немає в каталозі
+
+```mermaid
+sequenceDiagram
+    actor User as Зареєстрований користувач
+    participant UI as Інтерфейс
+    participant Service as LibraryService
+    participant UserRepo as UserRepository
+    participant LibraryRepo as LibraryRepository
+    participant GameRepo as GameRepository
+
+    User->>UI: addGame("Unknown Game")
+    activate UI
+    UI->>Service: addGame(userId, gameTitle)
+    activate Service
+
+    Service->>UserRepo: findUser(userId)
+    UserRepo-->>Service: registeredUser
+
+    Service->>LibraryRepo: findLibrary(userId)
+    LibraryRepo-->>Service: userLibrary
+
+    Service->>GameRepo: findGame("Unknown Game")
+    activate GameRepo
+    GameRepo-->>Service: null
+    deactivate GameRepo
+
+    alt Гру не знайдено
+        Service-->>UI: gameNotFound
+        UI-->>User: showGameNotFoundMessage()
+    else Гру знайдено
+        Service-->>UI: continueAddingGame
+    end
+
+    Note over Service,LibraryRepo: Бібліотека залишається без змін
+
+    deactivate Service
+    deactivate UI
+```
+
