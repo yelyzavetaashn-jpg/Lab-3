@@ -51,3 +51,49 @@ sequenceDiagram
     deactivate Service
     deactivate UI
 ```
+
+## SC-02. Повторне додавання тієї самої гри
+
+```mermaid
+sequenceDiagram
+    actor User as Зареєстрований користувач
+    participant UI as Інтерфейс
+    participant Service as LibraryService
+    participant UserRepo as UserRepository
+    participant GameRepo as GameRepository
+    participant LibraryRepo as LibraryRepository
+    participant LinkRepo as LibraryGameRepository
+
+    User->>UI: addGame("The Witcher 3")
+    activate UI
+    UI->>Service: addGame(userId, gameTitle)
+    activate Service
+
+    Service->>UserRepo: findUser(userId)
+    UserRepo-->>Service: registeredUser
+
+    Service->>LibraryRepo: findLibrary(userId)
+    LibraryRepo-->>Service: userLibrary
+
+    Service->>GameRepo: findGame(gameTitle)
+    GameRepo-->>Service: game
+
+    Service->>LinkRepo: exists(userLibrary, game)
+    activate LinkRepo
+    LinkRepo-->>Service: true
+    deactivate LinkRepo
+
+    alt Гра вже є в бібліотеці
+        Service-->>UI: gameAlreadyExists
+        UI-->>User: showAlreadyExistsMessage()
+    else Гри ще немає в бібліотеці
+        Service->>LinkRepo: addGameToLibrary(userLibrary, game)
+        LinkRepo-->>Service: success
+        Service-->>UI: additionSuccessful
+        UI-->>User: showSuccessMessage()
+    end
+
+    deactivate Service
+    deactivate UI
+```
+
