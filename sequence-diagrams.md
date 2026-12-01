@@ -126,11 +126,9 @@ sequenceDiagram
     GameRepo-->>Service: null
     deactivate GameRepo
 
-    alt Гру не знайдено
-        Service-->>UI: gameNotFound
-        UI-->>User: showGameNotFoundMessage()
-    else Гру знайдено
-        Service-->>UI: continueAddingGame
+    opt Гру не знайдено
+    Service-->>UI: gameNotFound
+    UI-->>User: showGameNotFoundMessage()
     end
 
     Note over Service,LibraryRepo: Бібліотека залишається без змін
