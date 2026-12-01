@@ -117,6 +117,7 @@ sequenceDiagram
 ```
 
 
+
 ## SC-03. Спроба додати гру, якої немає в каталозі
 
 ```mermaid
@@ -134,26 +135,30 @@ sequenceDiagram
     activate Service
 
     Service->>UserRepo: findUser(userId)
+    activate UserRepo
     UserRepo-->>Service: registeredUser
+    deactivate UserRepo
 
     Service->>LibraryRepo: findLibrary(userId)
+    activate LibraryRepo
     LibraryRepo-->>Service: userLibrary
+    deactivate LibraryRepo
 
     Service->>GameRepo: findGame("Unknown Game")
     activate GameRepo
     GameRepo-->>Service: null
-    deactivate GameRepo
 
     opt Гру не знайдено
-    Service-->>UI: gameNotFound
-    UI-->>User: showGameNotFoundMessage()
+        Service-->>UI: gameNotFound
+        UI-->>User: showGameNotFoundMessage()
+        Note over Service,LibraryRepo: Бібліотека залишається без змін
     end
 
-    Note over Service,LibraryRepo: Бібліотека залишається без змін
-
+    deactivate GameRepo
     deactivate Service
     deactivate UI
 ```
+
 
 ## SC-04. Спроба додати гру незареєстрованим користувачем
 
